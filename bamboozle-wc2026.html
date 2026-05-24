@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bamboozle World Cup 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f4b942;
+    --gold-dim: #c9922a;
+    --gold-glow: rgba(244,185,66,0.15);
+    --green: #22c55e;
+    --green-dim: #16a34a;
+    --red: #ef4444;
+    --red-dim: #b91c1c;
+    --cyan: #06b6d4;
+    --bg: #080c12;
+    --bg2: #0f1520;
+    --bg3: #161d2e;
+    --bg4: #1d2640;
+    --border: rgba(255,255,255,0.07);
+    --border-gold: rgba(244,185,66,0.3);
+    --text: #e8ecf0;
+    --text-muted: #8892a0;
+    --text-dim: #4a5568;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    background: rgba(8,12,18,0.85);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+  }
+
+  .nav-logo span { color: var(--text); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: #080c12;
+    padding: 0.45rem 1.2rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(244,185,66,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244,185,66,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,185,66,0.07) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(244,185,66,0.1);
+    border: 1px solid var(--border-gold);
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.3em;
+    animation: fadeDown 0.6s ease 0.1s both;
+  }
+
+  .hero h1 .gold { color: var(--gold); }
+
+  .hero-sub {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 400;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.5;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.6s ease 0.2s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.6s ease 0.3s both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: var(--border);
+    align-self: stretch;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    animation: fadeDown 0.6s ease 0.4s both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #080c12;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-dim);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeDown 0.6s ease 0.8s both;
+  }
+
+  .scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 1px solid var(--text-dim);
+    border-bottom: 1px solid var(--text-dim);
+    transform: rotate(45deg);
+    animation: arrowBounce 2s infinite;
+  }
+
+  @keyframes arrowBounce {
+    0%,100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(4px); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── DEADLINE BANNER ─── */
+  .deadline-banner {
+    background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(239,68,68,0.04));
+    border-top: 1px solid rgba(239,68,68,0.25);
+    border-bottom: 1px solid rgba(239,68,68,0.25);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .deadline-icon {
+    font-size: 1.4rem;
+  }
+
+  .deadline-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .deadline-text strong {
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ─── HOW TO PLAY ─── */
+  #how-to-play {
+    padding: 8rem 0;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  }
+
+  .phases {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .phase-card {
+    background: var(--bg2);
+    padding: 2.5rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .phase-card:hover { background: var(--bg3); }
+
+  .phase-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--border);
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    user-select: none;
+  }
+
+  .phase-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .phase-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .phase-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .phase-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .phase-rule {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .phase-rule-dot {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  /* ─── TIER SYSTEM ─── */
+  #tiers {
+    padding: 8rem 0;
+    background: var(--bg);
+  }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .tier-card {
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: transform 0.2s;
+  }
+
+  .tier-card:hover { transform: translateY(-4px); }
+
+  .tier-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .tier-heavy {
+    background: linear-gradient(135deg, rgba(34,197,94,0.08), rgba(34,197,94,0.03));
+    border: 1px solid rgba(34,197,94,0.2);
+  }
+  .tier-heavy::before { background: var(--green); }
+
+  .tier-likely {
+    background: linear-gradient(135deg, rgba(6,182,212,0.08), rgba(6,182,212,0.03));
+    border: 1px solid rgba(6,182,212,0.2);
+  }
+  .tier-likely::before { background: var(--cyan); }
+
+  .tier-contested {
+    background: linear-gradient(135deg, rgba(244,185,66,0.08), rgba(244,185,66,0.03));
+    border: 1px solid rgba(244,185,66,0.2);
+  }
+  .tier-contested::before { background: var(--gold); }
+
+  .tier-underdog {
+    background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(239,68,68,0.03));
+    border: 1px solid rgba(239,68,68,0.2);
+  }
+  .tier-underdog::before { background: var(--red); }
+
+  .tier-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .tier-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .tier-points {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .pts-badge {
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .pts-win { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .pts-loss { background: rgba(239,68,68,0.15); color: #f87171; }
+  .pts-neutral { background: rgba(255,255,255,0.05); color: var(--text-muted); }
+
+  .pts-sep { color: var(--text-dim); font-size: 0.75rem; }
+
+  /* ─── FIXTURES ─── */
+  #fixtures {
+    padding: 8rem 0;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%);
+  }
+
+  .gameweek-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .gw-tab {
+    padding: 0.7rem 2rem;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    border-right: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .gw-tab:last-child { border-right: none; }
+
+  .gw-tab.active {
+    background: var(--gold);
+    color: #080c12;
+  }
+
+  .gw-tab:hover:not(.active) {
+    background: var(--bg3);
+    color: var(--text);
+  }
+
+  .matchday-block {
+    margin-bottom: 2rem;
+  }
+
+  .matchday-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px 8px 0 0;
+    border-bottom: none;
+  }
+
+  .matchday-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .matchday-groups {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    background: var(--bg4);
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  .fixture-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    font-size: 0.84rem;
+  }
+
+  .fixture-table thead tr {
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .fixture-table th {
+    padding: 0.6rem 1rem;
+    text-align: left;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  .fixture-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    vertical-align: middle;
+  }
+
+  .fixture-table tr:last-child td { border-bottom: none; }
+
+  .fixture-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .fixture-teams {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+  }
+
+  .vs-badge {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: var(--bg3);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+  }
+
+  .tier-pill {
+    display: inline-flex;
+    padding: 0.2rem 0.65rem;
+    border-radius: 100px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pill-heavy { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .pill-likely { background: rgba(6,182,212,0.15); color: #22d3ee; }
+  .pill-contested { background: rgba(244,185,66,0.15); color: #fbbf24; }
+  .pill-underdog { background: rgba(239,68,68,0.15); color: #f87171; }
+
+  .fixture-time {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .fixture-pts {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    font-size: 0.8rem;
+  }
+
+  .gw-section { display: none; }
+  .gw-section.active { display: block; }
+
+  /* ─── LIVES / STANDINGS ─── */
+  #lives {
+    padding: 8rem 0;
+    background: var(--bg);
+  }
+
+  .lives-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .lives-table-wrap {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .lives-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .lives-table th {
+    padding: 0.9rem 1.25rem;
+    text-align: left;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    background: var(--bg3);
+    font-weight: 600;
+  }
+
+  .lives-table td {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .lives-rank {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .lives-count {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .heart { color: var(--red); font-size: 0.9rem; }
+
+  .lives-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .elim-row td { color: var(--text-dim); }
+  .elim-badge {
+    display: inline-block;
+    background: rgba(239,68,68,0.1);
+    color: var(--red);
+    padding: 0.15rem 0.6rem;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ko-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .ko-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+  }
+
+  .ko-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+
+  .ko-card-text {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .ko-card-highlight {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--gold-glow);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ─── PRIZE ─── */
+  #prize {
+    padding: 8rem 0;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  }
+
+  .prize-display {
+    text-align: center;
+    padding: 5rem 2rem;
+    position: relative;
+  }
+
+  .prize-glow {
+    position: absolute;
+    width: 500px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(244,185,66,0.1) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+
+  .prize-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .prize-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 15vw, 10rem);
+    line-height: 1;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .prize-note {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+  }
+
+  .prize-rules {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    max-width: 700px;
+    margin: 3rem auto 0;
+  }
+
+  .prize-rule {
+    background: var(--bg2);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .prize-rule-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .prize-rule-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .prize-rule-text { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-logo span { color: var(--text-muted); }
+
+  .footer-text {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 400px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    font-size: 0.75rem;
+  }
+
+  .footer-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .tiers-grid { grid-template-columns: 1fr 1fr; }
+    .phases { grid-template-columns: 1fr; }
+    .lives-layout { grid-template-columns: 1fr; }
+    .prize-rules { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links { display: none; }
+    .fixture-table .hide-mobile { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Bamboozle <span>WC '26</span></div>
+  <ul class="nav-links">
+    <li><a href="#how-to-play">How to Play</a></li>
+    <li><a href="#tiers">Tiers</a></li>
+    <li><a href="#fixtures">Fixtures</a></li>
+    <li><a href="#lives">Lives</a></li>
+    <li><a href="#prize">Prize</a></li>
+  </ul>
+  <a href="#fixtures" class="nav-cta">View Fixtures</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-badge">
+    <span class="dot"></span>
+    FIFA World Cup 2026 — USA / Canada / Mexico
+  </div>
+
+  <h1>BAMBOOZLE<br><span class="gold">WORLD CUP</span></h1>
+
+  <p class="hero-sub">Last man standing. Skill, strategy, and survival across 18 matchdays of group stage action — then the knockout carnage begins.</p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-number">18</div>
+      <div class="stat-label">Matchdays</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Gameweeks</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-number">£320</div>
+      <div class="stat-label">Prize Pot</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-number">4</div>
+      <div class="stat-label">Tiers</div>
+    </div>
+  </div>
+
+  <div class="hero-actions">
+    <a href="#fixtures" class="btn-primary">Browse Fixtures</a>
+    <a href="#how-to-play" class="btn-secondary">How to Play</a>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- DEADLINE BANNER -->
+<div class="deadline-banner">
+  <div class="deadline-icon">⏰</div>
+  <div class="deadline-text">
+    <strong>Lock-in Deadline:</strong> 8pm BST, Tuesday 10th June — Gameweek 1 picks only. GW2 unlocks 18 Jun · GW3 unlocks 24 Jun
+  </div>
+</div>
+
+<!-- HOW TO PLAY -->
+<section id="how-to-play">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">The Format</span>
+      <h2 class="section-title">HOW IT WORKS</h2>
+      <p class="section-desc">Two phases. Eighteen matchdays of points accumulation. Then a knockout gauntlet that'll test your nerve.</p>
+    </div>
+
+    <div class="phases reveal">
+      <div class="phase-card">
+        <div class="phase-number">01</div>
+        <div class="phase-icon">📊</div>
+        <span class="phase-tag">Phase One</span>
+        <h3 class="phase-name">Group Stage</h3>
+        <p class="phase-desc">Accumulate points across 18 matchdays split across 3 gameweeks. Your final position in the league table determines how many lives you carry into the knockouts.</p>
+        <div class="phase-rule"><div class="phase-rule-dot"></div><span>Pick 1 team per Matchday — 18 total across the group stage</span></div>
+        <div class="phase-rule"><div class="phase-rule-dot"></div><span>You cannot pick the same team twice in the group stage</span></div>
+        <div class="phase-rule"><div class="phase-rule-dot"></div><span>Points vary by tier — riskier picks earn bigger rewards</span></div>
+        <div class="phase-rule"><div class="phase-rule-dot"></div><span>A draw counts as a loss — you need a win</span></div>
+        <div class="phase-rule"><div class="phase-rule-dot"></div><span>Top 24 progress to the knockout rounds</span></div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-number">02</div>
+        <div class="phase-icon">💀</div>
+        <span class="phase-tag">Phase Two</span>
+        <h3 class="phase-name">Knockout Rounds</h3>
+        <p class="phase-desc">24 players survive into the knockout stage with lives inherited from their league finish. Simple rules, brutal consequences — last man standing takes the trophy and the pot.</p>
+        <div class="phase-rule"><div class="phase-rule-dot"></div><span>Pick the winner of each fixture from the Round of 32 onwards</span></div>
+        <div class="phase-rule"><div class="phase-rule-dot"></div><span>If your team loses, you lose a life. Win = safe</span></div>
+        <div class="phase-rule"><div class="phase-rule-dot"></div><span>No point bonuses or multipliers — just survive</span></div>
+        <div class="phase-rule"><div class="phase-rule-dot"></div><span>You can re-use teams in the knockout rounds</span></div>
+        <div class="phase-rule"><div class="phase-rule-dot"></div><span>Last player with lives remaining wins it all</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section id="tiers">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Scoring System</span>
+      <h2 class="section-title">THE TIER SYSTEM</h2>
+      <p class="section-desc">Not all picks are equal. The riskier the selection, the bigger the reward — and the fall.</p>
+    </div>
+
+    <div class="tiers-grid reveal">
+      <div class="tier-card tier-heavy">
+        <div class="tier-name" style="color:#4ade80">Heavy Fave</div>
+        <div class="tier-desc">One clear favourite vs a heavy underdog. FIFA rank gap ≥ 45. Safe pick, safe reward.</div>
+        <div class="tier-points">
+          <span class="pts-badge pts-win">+1</span>
+          <span class="pts-sep">win</span>
+          <span class="pts-badge pts-neutral">0</span>
+          <span class="pts-sep">loss</span>
+        </div>
+      </div>
+
+      <div class="tier-card tier-likely">
+        <div class="tier-name" style="color:#22d3ee">Likely</div>
+        <div class="tier-desc">Clear favourite but the underdog can compete. Rank gap 20–44. Decent reward, some risk.</div>
+        <div class="tier-points">
+          <span class="pts-badge pts-win">+2</span>
+          <span class="pts-sep">win</span>
+          <span class="pts-badge pts-loss">–1</span>
+          <span class="pts-sep">loss</span>
+        </div>
+      </div>
+
+      <div class="tier-card tier-contested">
+        <div class="tier-name" style="color:#fbbf24">Contested</div>
+        <div class="tier-desc">Both teams evenly matched. Rank gap &lt; 20. High reward — but you can lose points too.</div>
+        <div class="tier-points">
+          <span class="pts-badge pts-win">+3</span>
+          <span class="pts-sep">win</span>
+          <span class="pts-badge pts-loss">–1</span>
+          <span class="pts-sep">loss</span>
+        </div>
+      </div>
+
+      <div class="tier-card tier-underdog">
+        <div class="tier-name" style="color:#f87171">Underdog</div>
+        <div class="tier-desc">Picking the lower-ranked team in a Heavy Fave or Likely fixture. Maximum reward, maximum risk.</div>
+        <div class="tier-points">
+          <span class="pts-badge pts-win">+4</span>
+          <span class="pts-sep">win</span>
+          <span class="pts-badge pts-loss">–1</span>
+          <span class="pts-sep">loss</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="background:var(--bg2);border:1px solid var(--border-gold);border-radius:10px;padding:1.25rem 1.75rem;display:flex;align-items:flex-start;gap:1rem;max-width:700px;margin:0 auto;">
+      <div style="font-size:1.4rem;margin-top:0.1rem">💡</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:var(--gold);margin-bottom:0.3rem">Strategy Note</div>
+        <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.6">In Contested or Likely fixtures, picking the underdog gives +4/–1. Picking the favourite still risks –1 but only returns +2 or +3. The potential upside of an underdog pick can outweigh the safer route — especially if you need to climb the table.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIXTURES -->
+<section id="fixtures">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">The Schedule</span>
+      <h2 class="section-title">MATCHDAY FIXTURES</h2>
+      <p class="section-desc">All 18 matchdays across 3 gameweeks. Tiers shown for each team's pick.</p>
+    </div>
+
+    <div class="gameweek-tabs reveal">
+      <button class="gw-tab active" onclick="showGW(1, this)">Gameweek 1</button>
+      <button class="gw-tab" onclick="showGW(2, this)">Gameweek 2</button>
+      <button class="gw-tab" onclick="showGW(3, this)">Gameweek 3</button>
+    </div>
+
+    <!-- GAMEWEEK 1 -->
+    <div class="gw-section active" id="gw-1">
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header">
+          <span class="matchday-num">MATCHDAY 1</span>
+          <span class="matchday-groups">Groups A/B</span>
+          <span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Thu 11 Jun – Sat 13 Jun</span>
+        </div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">1</td><td><div class="fixture-teams">Mexico <span class="vs-badge">vs</span> South Africa</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Mexico City</td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Thu 11 Jun, 20:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">2</td><td><div class="fixture-teams">South Korea <span class="vs-badge">vs</span> Czechia</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Guadalajara</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Fri 12 Jun, 03:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">3</td><td><div class="fixture-teams">Canada <span class="vs-badge">vs</span> Bosnia</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Toronto</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Fri 12 Jun, 20:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">5</td><td><div class="fixture-teams">Qatar <span class="vs-badge">vs</span> Switzerland</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">San Francisco</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Sat 13 Jun, 20:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header">
+          <span class="matchday-num">MATCHDAY 2</span>
+          <span class="matchday-groups">Groups C/D</span>
+          <span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Sat 13 Jun – Sun 14 Jun</span>
+        </div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">4</td><td><div class="fixture-teams">United States <span class="vs-badge">vs</span> Paraguay</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Inglewood</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Sat 13 Jun, 02:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">6</td><td><div class="fixture-teams">Australia <span class="vs-badge">vs</span> Turkey</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Vancouver</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Sat 13 Jun, 05:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">7</td><td><div class="fixture-teams">Brazil <span class="vs-badge">vs</span> Morocco</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">East Rutherford</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Sat 13 Jun, 23:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">8</td><td><div class="fixture-teams">Haiti <span class="vs-badge">vs</span> Scotland</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Boston</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Sun 14 Jun, 02:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header">
+          <span class="matchday-num">MATCHDAY 3</span>
+          <span class="matchday-groups">Groups E/F</span>
+          <span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Sun 14 Jun – Mon 15 Jun</span>
+        </div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">9</td><td><div class="fixture-teams">Germany <span class="vs-badge">vs</span> Curacao</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Houston</td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Sun 14 Jun, 18:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">10</td><td><div class="fixture-teams">Netherlands <span class="vs-badge">vs</span> Japan</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Arlington</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Sun 14 Jun, 21:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">11</td><td><div class="fixture-teams">Ivory Coast <span class="vs-badge">vs</span> Ecuador</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Philadelphia</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Mon 15 Jun, 00:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">12</td><td><div class="fixture-teams">Sweden <span class="vs-badge">vs</span> Tunisia</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Monterrey</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Mon 15 Jun, 03:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header">
+          <span class="matchday-num">MATCHDAY 4</span>
+          <span class="matchday-groups">Groups G/H</span>
+          <span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Mon 15 Jun – Tue 16 Jun</span>
+        </div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">13</td><td><div class="fixture-teams">Spain <span class="vs-badge">vs</span> Cape Verde</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Atlanta</td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Mon 15 Jun, 17:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">14</td><td><div class="fixture-teams">Belgium <span class="vs-badge">vs</span> Egypt</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Seattle</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Mon 15 Jun, 20:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">15</td><td><div class="fixture-teams">Saudi Arabia <span class="vs-badge">vs</span> Uruguay</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Miami</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Mon 15 Jun, 23:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">16</td><td><div class="fixture-teams">Iran <span class="vs-badge">vs</span> New Zealand</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Inglewood</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Tue 16 Jun, 02:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header">
+          <span class="matchday-num">MATCHDAY 5</span>
+          <span class="matchday-groups">Groups I/J</span>
+          <span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Tue 16 Jun – Wed 17 Jun</span>
+        </div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">17</td><td><div class="fixture-teams">France <span class="vs-badge">vs</span> Senegal</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">East Rutherford</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Tue 16 Jun, 20:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">18</td><td><div class="fixture-teams">Iraq <span class="vs-badge">vs</span> Norway</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Foxborough</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Tue 16 Jun, 23:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">19</td><td><div class="fixture-teams">Argentina <span class="vs-badge">vs</span> Algeria</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Kansas City</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Wed 17 Jun, 02:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">20</td><td><div class="fixture-teams">Austria <span class="vs-badge">vs</span> Jordan</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Santa Clara</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Wed 17 Jun, 05:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header">
+          <span class="matchday-num">MATCHDAY 6</span>
+          <span class="matchday-groups">Groups K/L</span>
+          <span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Wed 17 Jun – Thu 18 Jun</span>
+        </div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">21</td><td><div class="fixture-teams">Portugal <span class="vs-badge">vs</span> DR Congo</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Houston</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Wed 17 Jun, 18:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">22</td><td><div class="fixture-teams">England <span class="vs-badge">vs</span> Croatia</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Arlington</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Wed 17 Jun, 21:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">23</td><td><div class="fixture-teams">Ghana <span class="vs-badge">vs</span> Panama</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Toronto</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Thu 18 Jun, 00:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">24</td><td><div class="fixture-teams">Uzbekistan <span class="vs-badge">vs</span> Colombia</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Mexico City</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Thu 18 Jun, 03:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GAMEWEEK 2 -->
+    <div class="gw-section" id="gw-2">
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 7</span><span class="matchday-groups">Groups A/B</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Thu 18 Jun – Fri 19 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">25</td><td><div class="fixture-teams">Czechia <span class="vs-badge">vs</span> South Africa</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Atlanta</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Thu 18 Jun, 17:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">26</td><td><div class="fixture-teams">Bosnia <span class="vs-badge">vs</span> Switzerland</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Inglewood</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Thu 18 Jun, 20:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">27</td><td><div class="fixture-teams">Canada <span class="vs-badge">vs</span> Qatar</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Vancouver</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Thu 18 Jun, 23:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">28</td><td><div class="fixture-teams">Mexico <span class="vs-badge">vs</span> South Korea</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Guadalajara</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Fri 19 Jun, 02:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 8</span><span class="matchday-groups">Groups C/D</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Fri 19 Jun – Sat 20 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">29</td><td><div class="fixture-teams">United States <span class="vs-badge">vs</span> Australia</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Seattle</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Fri 19 Jun, 20:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">30</td><td><div class="fixture-teams">Scotland <span class="vs-badge">vs</span> Morocco</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Boston</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Fri 19 Jun, 23:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">31</td><td><div class="fixture-teams">Brazil <span class="vs-badge">vs</span> Haiti</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Philadelphia</td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Sat 20 Jun, 02:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">32</td><td><div class="fixture-teams">Turkey <span class="vs-badge">vs</span> Paraguay</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Santa Clara</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Sat 20 Jun, 05:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 9</span><span class="matchday-groups">Groups E/F</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Sat 20 Jun – Sun 21 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">33</td><td><div class="fixture-teams">Germany <span class="vs-badge">vs</span> Ivory Coast</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Toronto</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Sat 20 Jun, 18:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">34</td><td><div class="fixture-teams">Netherlands <span class="vs-badge">vs</span> Sweden</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Houston</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Sat 20 Jun, 21:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">35</td><td><div class="fixture-teams">Ecuador <span class="vs-badge">vs</span> Curacao</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Kansas City</td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Sun 21 Jun, 01:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">36</td><td><div class="fixture-teams">Tunisia <span class="vs-badge">vs</span> Japan</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Monterrey</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Sun 21 Jun, 05:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 10</span><span class="matchday-groups">Groups G/H</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Sun 21 Jun – Mon 22 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">37</td><td><div class="fixture-teams">Spain <span class="vs-badge">vs</span> Saudi Arabia</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Atlanta</td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Sun 21 Jun, 17:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">38</td><td><div class="fixture-teams">Belgium <span class="vs-badge">vs</span> Iran</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Inglewood</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Sun 21 Jun, 20:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">39</td><td><div class="fixture-teams">Uruguay <span class="vs-badge">vs</span> Cape Verde</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Miami</td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Sun 21 Jun, 23:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">40</td><td><div class="fixture-teams">New Zealand <span class="vs-badge">vs</span> Egypt</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Vancouver</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Mon 22 Jun, 02:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 11</span><span class="matchday-groups">Groups I/J</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Mon 22 Jun – Tue 23 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">41</td><td><div class="fixture-teams">Argentina <span class="vs-badge">vs</span> Austria</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Arlington</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Mon 22 Jun, 18:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">42</td><td><div class="fixture-teams">France <span class="vs-badge">vs</span> Iraq</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Philadelphia</td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Mon 22 Jun, 22:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">44</td><td><div class="fixture-teams">Norway <span class="vs-badge">vs</span> Senegal</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">East Rutherford</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Tue 23 Jun, 01:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">43</td><td><div class="fixture-teams">Jordan <span class="vs-badge">vs</span> Algeria</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Santa Clara</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Tue 23 Jun, 04:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 12</span><span class="matchday-groups">Groups K/L</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Tue 23 Jun – Wed 24 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">45</td><td><div class="fixture-teams">Portugal <span class="vs-badge">vs</span> Uzbekistan</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Houston</td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Tue 23 Jun, 18:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">46</td><td><div class="fixture-teams">England <span class="vs-badge">vs</span> Ghana</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Foxborough</td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Tue 23 Jun, 21:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">47</td><td><div class="fixture-teams">Panama <span class="vs-badge">vs</span> Croatia</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Toronto</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Wed 24 Jun, 00:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">48</td><td><div class="fixture-teams">Colombia <span class="vs-badge">vs</span> DR Congo</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Guadalajara</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Wed 24 Jun, 03:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GAMEWEEK 3 -->
+    <div class="gw-section" id="gw-3">
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 13</span><span class="matchday-groups">Groups A/B</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Wed 24 Jun – Thu 25 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">51</td><td><div class="fixture-teams">Switzerland <span class="vs-badge">vs</span> Canada</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Vancouver</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Wed 24 Jun, 20:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">52</td><td><div class="fixture-teams">Bosnia <span class="vs-badge">vs</span> Qatar</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Seattle</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Wed 24 Jun, 20:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">49</td><td><div class="fixture-teams">Czechia <span class="vs-badge">vs</span> Mexico</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Mexico City</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Thu 25 Jun, 02:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">50</td><td><div class="fixture-teams">South Africa <span class="vs-badge">vs</span> South Korea</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Monterrey</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Thu 25 Jun, 02:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 14</span><span class="matchday-groups">Groups C/D</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Wed 24 Jun – Fri 26 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">53</td><td><div class="fixture-teams">Scotland <span class="vs-badge">vs</span> Brazil</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Miami</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td class="hide-mobile"><div class="fixture-time">Wed 24 Jun, 23:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">54</td><td><div class="fixture-teams">Morocco <span class="vs-badge">vs</span> Haiti</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Atlanta</td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Wed 24 Jun, 23:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">55</td><td><div class="fixture-teams">Turkey <span class="vs-badge">vs</span> United States</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Inglewood</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Fri 26 Jun, 03:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">56</td><td><div class="fixture-teams">Paraguay <span class="vs-badge">vs</span> Australia</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Santa Clara</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Fri 26 Jun, 03:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 15</span><span class="matchday-groups">Groups E/F</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Thu 25 Jun – Fri 26 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">57</td><td><div class="fixture-teams">Ecuador <span class="vs-badge">vs</span> Germany</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">East Rutherford</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Thu 25 Jun, 21:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">58</td><td><div class="fixture-teams">Curacao <span class="vs-badge">vs</span> Ivory Coast</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Philadelphia</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td class="hide-mobile"><div class="fixture-time">Thu 25 Jun, 21:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">59</td><td><div class="fixture-teams">Tunisia <span class="vs-badge">vs</span> Netherlands</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Kansas City</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Fri 26 Jun, 00:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">60</td><td><div class="fixture-teams">Japan <span class="vs-badge">vs</span> Sweden</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Arlington</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Fri 26 Jun, 00:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 16</span><span class="matchday-groups">Groups G/H</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Sat 27 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">63</td><td><div class="fixture-teams">Uruguay <span class="vs-badge">vs</span> Spain</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Guadalajara</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Sat 27 Jun, 01:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">64</td><td><div class="fixture-teams">Cape Verde <span class="vs-badge">vs</span> Saudi Arabia</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Houston</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Sat 27 Jun, 01:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">61</td><td><div class="fixture-teams">New Zealand <span class="vs-badge">vs</span> Belgium</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Vancouver</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td class="hide-mobile"><div class="fixture-time">Sat 27 Jun, 04:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">62</td><td><div class="fixture-teams">Egypt <span class="vs-badge">vs</span> Iran</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Seattle</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Sat 27 Jun, 04:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 17</span><span class="matchday-groups">Groups I/J</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Fri 26 Jun – Sun 28 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">65</td><td><div class="fixture-teams">Norway <span class="vs-badge">vs</span> France</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Foxborough</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-likely">Likely +2</span></td><td class="hide-mobile"><div class="fixture-time">Fri 26 Jun, 20:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">66</td><td><div class="fixture-teams">Senegal <span class="vs-badge">vs</span> Iraq</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Toronto</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Fri 26 Jun, 20:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">67</td><td><div class="fixture-teams">Jordan <span class="vs-badge">vs</span> Argentina</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Kansas City</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td class="hide-mobile"><div class="fixture-time">Sun 28 Jun, 03:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">68</td><td><div class="fixture-teams">Algeria <span class="vs-badge">vs</span> Austria</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Arlington</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Sun 28 Jun, 03:00</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matchday-block reveal">
+        <div class="matchday-header"><span class="matchday-num">MATCHDAY 18</span><span class="matchday-groups">Groups K/L</span><span style="color:var(--text-dim);font-size:0.75rem;margin-left:auto">Sat 27 Jun – Sun 28 Jun</span></div>
+        <table class="fixture-table">
+          <thead><tr><th>#</th><th>Match</th><th class="hide-mobile">Venue</th><th>Pick A</th><th>Pick B</th><th class="hide-mobile">Kick-off</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-dim)">71</td><td><div class="fixture-teams">Panama <span class="vs-badge">vs</span> England</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">East Rutherford</td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td><span class="tier-pill pill-heavy">Heavy Fave +1</span></td><td class="hide-mobile"><div class="fixture-time">Sat 27 Jun, 22:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">72</td><td><div class="fixture-teams">Croatia <span class="vs-badge">vs</span> Ghana</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Philadelphia</td><td><span class="tier-pill pill-likely">Likely +2</span></td><td><span class="tier-pill pill-underdog">Underdog +4</span></td><td class="hide-mobile"><div class="fixture-time">Sat 27 Jun, 22:00</div></td></tr>
+            <tr><td style="color:var(--text-dim)">69</td><td><div class="fixture-teams">Colombia <span class="vs-badge">vs</span> Portugal</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Miami</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Sun 28 Jun, 00:30</div></td></tr>
+            <tr><td style="color:var(--text-dim)">70</td><td><div class="fixture-teams">DR Congo <span class="vs-badge">vs</span> Uzbekistan</div></td><td class="hide-mobile" style="color:var(--text-muted);font-size:0.78rem">Atlanta</td><td><span class="tier-pill pill-contested">Contested +3</span></td><td><span class="tier-pill pill-contested">Contested +3</span></td><td class="hide-mobile"><div class="fixture-time">Sun 28 Jun, 00:30</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- end gw-3 -->
+  </div>
+</section>
+
+<!-- LIVES -->
+<section id="lives">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Knockout Allocation</span>
+      <h2 class="section-title">LIVES TABLE</h2>
+      <p class="section-desc">Your group stage league position determines how many lives you carry into the knockout rounds. Top 24 advance.</p>
+    </div>
+
+    <div class="lives-layout reveal">
+      <div class="lives-table-wrap">
+        <table class="lives-table">
+          <thead><tr><th>League Position</th><th>Lives</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="lives-rank">1st – 3rd</td>
+              <td><div class="lives-count"><span class="lives-number">10</span><span class="heart">♥</span></div></td>
+            </tr>
+            <tr>
+              <td class="lives-rank">4th – 7th</td>
+              <td><div class="lives-count"><span class="lives-number">9</span><span class="heart">♥</span></div></td>
+            </tr>
+            <tr>
+              <td class="lives-rank">8th – 12th</td>
+              <td><div class="lives-count"><span class="lives-number">8</span><span class="heart">♥</span></div></td>
+            </tr>
+            <tr>
+              <td class="lives-rank">13th – 18th</td>
+              <td><div class="lives-count"><span class="lives-number">7</span><span class="heart">♥</span></div></td>
+            </tr>
+            <tr>
+              <td class="lives-rank">19th – 24th</td>
+              <td><div class="lives-count"><span class="lives-number">6</span><span class="heart">♥</span></div></td>
+            </tr>
+            <tr class="elim-row">
+              <td class="lives-rank">25th and below</td>
+              <td><span class="elim-badge">Eliminated</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ko-info">
+        <div class="ko-card">
+          <div class="ko-card-title">⚔️ Knockout Format</div>
+          <div class="ko-card-text">Once the group stage ends, the top 24 enter the knockout rounds carrying their allocated lives. Each round you pick the team you believe will win. If they lose, you lose a life. Win, and you're safe. Selections unlock per round.</div>
+          <div class="ko-card-highlight">🏆 The last player with lives remaining — or whoever has the most lives at the end of the tournament — wins Bamboozle World Cup 2026.</div>
+        </div>
+
+        <div class="ko-card">
+          <div class="ko-card-title">📋 Key Differences from Group Stage</div>
+          <div class="ko-card-text">In the knockouts, there are no tier bonuses or multipliers — just survival. You can re-use the same team across multiple rounds (unlike the group stage). Picks unlock round by round, giving you time to assess each draw before committing.</div>
+        </div>
+
+        <div class="ko-card" style="border-color:var(--border-gold)">
+          <div class="ko-card-title" style="color:var(--gold)">💡 Gameweek Unlock Schedule</div>
+          <div class="ko-card-text">
+            GW1: lock-in by <strong style="color:var(--text)">8pm BST 10 Jun</strong><br>
+            GW2: unlocks <strong style="color:var(--text)">18 Jun</strong><br>
+            GW3: unlocks <strong style="color:var(--text)">24 Jun</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIZE -->
+<section id="prize">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Winner Takes All</span>
+      <h2 class="section-title">THE PRIZE</h2>
+    </div>
+
+    <div class="prize-display reveal">
+      <div class="prize-glow"></div>
+      <span class="prize-label">Estimated Prize Pot</span>
+      <div class="prize-amount">~£320</div>
+      <div class="prize-note">Winner takes the entire pot 🏆</div>
+    </div>
+
+    <div class="prize-rules reveal">
+      <div class="prize-rule">
+        <div class="prize-rule-icon">⚽</div>
+        <div class="prize-rule-title">Survive the Group</div>
+        <div class="prize-rule-text">Score enough points to finish in the top 24 and unlock lives for the knockouts</div>
+      </div>
+      <div class="prize-rule">
+        <div class="prize-rule-icon">💀</div>
+        <div class="prize-rule-title">Last Man Standing</div>
+        <div class="prize-rule-text">Outlast every other player in the knockout rounds. Don't lose your lives</div>
+      </div>
+      <div class="prize-rule">
+        <div class="prize-rule-icon">🏆</div>
+        <div class="prize-rule-title">Claim the Trophy</div>
+        <div class="prize-rule-text">The Bamboozles Rimet awaits. Winner takes the full pot — no splits</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Bamboozle <span>World Cup 2026</span></div>
+  <p class="footer-text">The unofficial last-man-standing prediction game for FIFA World Cup 2026. USA · Canada · Mexico. June–July 2026.</p>
+  <ul class="footer-links">
+    <li><a href="#how-to-play">Rules</a></li>
+    <li><a href="#tiers">Tiers</a></li>
+    <li><a href="#fixtures">Fixtures</a></li>
+    <li><a href="#lives">Lives</a></li>
+    <li><a href="#prize">Prize</a></li>
+  </ul>
+</footer>
+
+<script>
+  function showGW(n, btn) {
+    document.querySelectorAll('.gw-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.gw-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('gw-' + n).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
